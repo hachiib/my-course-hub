@@ -1,0 +1,11 @@
+{
+  "tasks": {
+    "start": "deno run --allow-net --allow-read --allow-write main.ts",
+    "dev":   "deno run --watch --allow-net --allow-read --allow-write main.ts"
+  },
+  "imports": {
+    "sqlite":               "https://deno.land/x/sqlite@v3.9.1/mod.ts",
+    "@std/http/cookie":     "jsr:@std/http@^1/cookie",
+    "@std/http/file-server":"jsr:@std/http@^1/file-server"
+  }
+}

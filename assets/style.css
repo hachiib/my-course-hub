@@ -1,0 +1,477 @@
+/* static/style.css
+   Modern CSS: custom properties, CSS Grid, container queries, focus styles
+   Accessibility: WCAG2 contrast, skip link, focus-visible, semantic structure */
+
+/* ============================================================
+   1. CSS Custom Properties (Design Tokens)
+   Change these to restyle the whole site instantly
+   ============================================================ */
+:root {
+  --clr-primary:       #2563eb;
+  --clr-primary-dark:  #1d4ed8;
+  --clr-secondary:     #7c3aed;
+  --clr-success:       #16a34a;
+  --clr-danger:        #dc2626;
+  --clr-text:          #1e293b;
+  --clr-muted:         #64748b;
+  --clr-bg:            #ffffff;
+  --clr-surface:       #f8fafc;
+  --clr-border:        #e2e8f0;
+  --clr-focus:         #2563eb;
+
+  --radius:   0.5rem;
+  --shadow:   0 1px 3px rgba(0,0,0,.1);
+  --shadow-lg:0 8px 24px rgba(0,0,0,.12);
+
+  --space-xs:  0.25rem;
+  --space-sm:  0.5rem;
+  --space-md:  1rem;
+  --space-lg:  1.5rem;
+  --space-xl:  2rem;
+  --space-2xl: 3rem;
+}
+
+/* ============================================================
+   2. Reset & Base
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 16px; scroll-behavior: smooth; }
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  color: var(--clr-text);
+  background: var(--clr-bg);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main { flex: 1; }
+
+img { max-width: 100%; display: block; }
+
+/* ============================================================
+   3. Accessibility
+   ============================================================ */
+
+/* ACCESSIBILITY ─────────────────────────────────────────────────────────── */
+
+/* Skip link: appears only on keyboard focus — lets keyboard/screen reader users jump past nav */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--clr-primary);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 0 0 var(--radius) var(--radius);
+  z-index: 9999;
+  font-weight: 600;
+}
+.skip-link:focus { top: 0; }
+
+/* :focus-visible fires on keyboard navigation but NOT on mouse clicks.
+   Mouse users don't see a distracting ring; keyboard users always do.
+   Satisfies WCAG 2.4.7 Focus Visible without annoying anyone. */
+:focus-visible {
+  outline: 3px solid var(--clr-focus);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* ============================================================
+   4. Typography
+   ============================================================ */
+h1 { font-size: clamp(1.6rem, 4vw, 2.25rem); line-height: 1.2; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.2rem; }
+h4 { font-size: 1rem; font-weight: 600; }
+
+a { color: var(--clr-primary); }
+a:hover { color: var(--clr-primary-dark); }
+
+/* ============================================================
+   5. Layout Container
+   ============================================================ */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: var(--space-md);
+}
+
+/* ============================================================
+   6. Header & Nav
+   ============================================================ */
+.site-header {
+  background: var(--clr-primary);
+  color: #fff;
+  padding: var(--space-md) 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow);
+}
+
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+  letter-spacing: -0.5px;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: var(--space-lg);
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.nav-links a, .btn-nav {
+  color: rgba(255,255,255,.9);
+  text-decoration: none;
+  font-weight: 500;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font: inherit;
+  padding: 0;
+}
+.nav-links a:hover, .btn-nav:hover { color: #fff; text-decoration: underline; }
+
+/* ============================================================
+   7. Flash Messages
+   ============================================================ */
+.flash {
+  padding: var(--space-sm) var(--space-md);
+  text-align: center;
+  font-weight: 500;
+}
+.flash-success { background: #dcfce7; color: #15803d; border-bottom: 2px solid var(--clr-success); }
+.flash-error   { background: #fef2f2; color: #b91c1c; border-bottom: 2px solid var(--clr-danger);  }
+
+/* ============================================================
+   8. Buttons
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: .6rem 1.25rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: .95rem;
+  font-family: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: background-color .15s, color .15s, border-color .15s;
+  line-height: 1;
+}
+.btn-primary       { background: var(--clr-primary);   color: #fff; border-color: var(--clr-primary); }
+.btn-primary:hover { background: var(--clr-primary-dark); border-color: var(--clr-primary-dark); color: #fff; text-decoration: none; }
+.btn-outline       { background: transparent; color: var(--clr-primary); border-color: var(--clr-primary); }
+.btn-outline:hover { background: var(--clr-primary); color: #fff; text-decoration: none; }
+.btn-white         { background: #fff; color: var(--clr-primary); border-color: #fff; }
+.btn-white:hover   { background: #f0f4ff; text-decoration: none; color: var(--clr-primary-dark); }
+.btn-outline-white { background: transparent; color: #fff; border-color: #fff; }
+.btn-outline-white:hover { background: #fff; color: var(--clr-primary); text-decoration: none; }
+.btn-danger        { background: var(--clr-danger); color: #fff; border-color: var(--clr-danger); }
+.btn-danger:hover  { background: #b91c1c; color: #fff; text-decoration: none; }
+.btn-sm            { padding: .35rem .75rem; font-size: .82rem; }
+.btn-full          { width: 100%; }
+
+/* ============================================================
+   9. Hero Banner
+   ============================================================ */
+.hero {
+  background: linear-gradient(135deg, var(--clr-primary), var(--clr-secondary));
+  color: #fff;
+  padding: var(--space-2xl) 0;
+  text-align: center;
+}
+.hero h1           { color: #fff; margin-bottom: var(--space-md); }
+.hero-subtitle     { opacity: .9; font-size: 1.1rem; max-width: 580px; margin-inline: auto; margin-bottom: var(--space-xl); }
+.hero-actions      { display: flex; gap: var(--space-md); justify-content: center; flex-wrap: wrap; }
+
+/* ============================================================
+   10. Programme Grid — CSS Grid auto-fill (responsive without media queries)
+   ============================================================ */
+.programme-grid {
+  display: grid;
+  /* auto-fill + minmax: browser creates as many columns as fit at ≥280px each.
+     Grid reflows automatically as the window resizes — no @media queries needed. */
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+}
+
+/* container-type: inline-size makes this element a "container".
+   @container queries watch THIS element's width — not the viewport.
+   Difference from @media: if this card is in a sidebar, it adapts to the sidebar, not the screen. */
+.programme-card {
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  background: var(--clr-bg);
+  transition: transform .2s, box-shadow .2s;
+  container-type: inline-size; /* 👈 enables @container on this card */
+}
+.programme-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+
+.card-body {
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  height: 100%;
+}
+
+.card-desc {
+  color: var(--clr-muted);
+  font-size: .9rem;
+  flex: 1;
+  /* Clamp to 3 lines to keep cards uniform height */
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Container query: fires when THIS CARD is ≥320px wide, regardless of viewport size */
+@container (min-width: 320px) {
+  .card-body { padding: var(--space-xl); }
+}
+
+.featured-section { padding: var(--space-2xl) var(--space-md); }
+.featured-section h2 { margin-bottom: var(--space-sm); }
+.view-all-wrap { text-align: center; margin-top: var(--space-xl); }
+
+/* ============================================================
+   11. Level Badges
+   ============================================================ */
+.level-badge {
+  display: inline-block;
+  padding: .15rem .65rem;
+  border-radius: 999px;
+  font-size: .78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+/* Colours chosen to pass WCAG AA contrast ratio (4.5:1) on white backgrounds */
+.level-ug { background: #dbeafe; color: #1e40af; }
+.level-pg { background: #ede9fe; color: #5b21b6; }
+
+/* ============================================================
+   12. Programme Detail
+   ============================================================ */
+.prog-header {
+  background: var(--clr-surface);
+  border-bottom: 2px solid var(--clr-border);
+  padding: var(--space-xl) 0;
+  margin-bottom: var(--space-xl);
+}
+.prog-header h1 { margin-block: var(--space-sm) var(--space-md); }
+.prog-desc { color: var(--clr-muted); font-size: 1.05rem; max-width: 65ch; }
+
+.year-label {
+  font-size: .85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  color: var(--clr-muted);
+  padding-bottom: var(--space-xs);
+  border-bottom: 2px solid var(--clr-border);
+  margin-bottom: var(--space-md);
+}
+.year-group { margin-bottom: var(--space-xl); }
+
+/* Module grid uses CSS Grid with subgrid-like alignment */
+.module-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-md);
+}
+.module-card {
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.module-card h4 { margin-bottom: var(--space-xs); }
+.module-card p  { font-size: .88rem; color: var(--clr-muted); }
+.mod-leader     { font-size: .82rem; }
+
+/* ============================================================
+   13. Forms
+   ============================================================ */
+.form-group { display: flex; flex-direction: column; gap: var(--space-xs); margin-bottom: var(--space-md); }
+
+label { font-weight: 600; font-size: .9rem; }
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+select, textarea {
+  padding: .6rem .75rem;
+  border: 2px solid var(--clr-border);
+  border-radius: var(--radius);
+  font-size: 1rem;
+  font-family: inherit;
+  width: 100%;
+  background: var(--clr-bg);
+  color: var(--clr-text);
+  transition: border-color .15s;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--clr-primary);
+  box-shadow: 0 0 0 3px rgba(37,99,235,.15);
+}
+/* aria-invalid="true" is set in the HTML by the server when validation fails.
+   This CSS rule automatically turns the border red — no JS class toggling needed. */
+input[aria-invalid="true"], textarea[aria-invalid="true"], select[aria-invalid="true"] {
+  border-color: var(--clr-danger);
+}
+.error-msg {
+  color: var(--clr-danger);
+  font-size: .85rem;
+  font-weight: 500;
+}
+.form-actions { display: flex; gap: var(--space-md); align-items: center; margin-top: var(--space-lg); flex-wrap: wrap; }
+.interest-form, .admin-form, .auth-form { max-width: 500px; }
+
+.interest-section {
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius);
+  padding: var(--space-xl);
+  margin-top: var(--space-xl);
+}
+.interest-section h2 { margin-bottom: var(--space-sm); }
+
+/* ============================================================
+   14. Fetch Demo Section
+   ============================================================ */
+.fetch-demo {
+  margin-top: var(--space-xl);
+  padding: var(--space-lg);
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-radius: var(--radius);
+}
+.fetch-demo h3 { color: #0369a1; margin-bottom: var(--space-sm); }
+.hint { font-size: .88rem; color: var(--clr-muted); margin-bottom: var(--space-md); }
+code { background: #e0f2fe; padding: .1em .4em; border-radius: 3px; font-size: .9em; }
+#fetch-result { min-height: 1.5rem; margin-bottom: var(--space-md); }
+
+/* ============================================================
+   15. Auth (Login)
+   ============================================================ */
+.auth-box {
+  max-width: 400px;
+  margin: var(--space-2xl) auto;
+  padding: var(--space-xl);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+}
+.auth-box h1 { margin-bottom: var(--space-xs); }
+.auth-subtitle { color: var(--clr-muted); margin-bottom: var(--space-lg); }
+
+/* ============================================================
+   16. Admin
+   ============================================================ */
+.admin-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-xl) 0 var(--space-md);
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.admin-table { width: 100%; border-collapse: collapse; font-size: .9rem; margin-top: var(--space-md); }
+.admin-table th, .admin-table td { text-align: left; padding: var(--space-sm) var(--space-md); border-bottom: 1px solid var(--clr-border); }
+.admin-table th { background: var(--clr-surface); font-weight: 600; color: var(--clr-muted); }
+.admin-table tr:hover td { background: var(--clr-surface); }
+.actions-cell { display: flex; gap: var(--space-sm); flex-wrap: wrap; }
+
+.status-badge { display: inline-block; padding: .15rem .5rem; border-radius: 999px; font-size: .8rem; font-weight: 600; }
+.status-badge.published { background: #dcfce7; color: #15803d; }
+.status-badge.draft     { background: #fef9c3; color: #854d0e; }
+
+/* ============================================================
+   17. Page Header & Filters
+   ============================================================ */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-xl) 0 var(--space-md);
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+.filter-bar { display: flex; gap: var(--space-sm); flex-wrap: wrap; }
+.filter-btn {
+  padding: .35rem 1rem;
+  border-radius: 999px;
+  border: 2px solid var(--clr-border);
+  text-decoration: none;
+  font-size: .9rem;
+  font-weight: 500;
+  color: var(--clr-text);
+  transition: all .15s;
+}
+.filter-btn:hover, .filter-btn.active {
+  background: var(--clr-primary);
+  color: #fff;
+  border-color: var(--clr-primary);
+  text-decoration: none;
+}
+
+/* ============================================================
+   18. Misc
+   ============================================================ */
+.back-link { display: inline-block; margin: var(--space-lg) 0 var(--space-md); color: var(--clr-muted); font-size: .9rem; text-decoration: none; }
+.back-link:hover { color: var(--clr-primary); }
+.empty-state { text-align: center; padding: var(--space-2xl); color: var(--clr-muted); }
+
+.site-footer {
+  background: var(--clr-surface);
+  border-top: 1px solid var(--clr-border);
+  padding: var(--space-lg) 0;
+  color: var(--clr-muted);
+  font-size: .9rem;
+  margin-top: auto;
+}
+
+/* ============================================================
+   19. Responsive — small screens
+   ============================================================ */
+@media (max-width: 640px) {
+  h1 { font-size: 1.4rem; }
+  .admin-table { font-size: .78rem; }
+  .admin-table th, .admin-table td { padding: var(--space-xs) var(--space-sm); }
+  .actions-cell { flex-direction: column; }
+}
