@@ -140,11 +140,21 @@ export function programmeView(data: {
             <button type="submit" class="btn btn-primary">Register Interest</button>
           </form>
 
-          <div class="fetch-demo" id="fetch-demo">
+          <div class="fetch-demo">
             <h3>Fetch API Demo (client-side version)</h3>
             <p class="hint">Same action, no page reload — uses <code>fetch()</code> to POST JSON.</p>
-            <div id="fetch-result"></div>
-            <button class="btn btn-outline" id="fetch-submit">Submit via fetch API</button>
+            <form id="fetch-interest-form" data-programme-id="${programme.id}">
+              <div class="form-group">
+                <label for="fetch-name">Full Name</label>
+                <input type="text" id="fetch-name" placeholder="Full Name" required>
+              </div>
+              <div class="form-group">
+                <label for="fetch-email">Email Address</label>
+                <input type="email" id="fetch-email" placeholder="Email Address" required>
+              </div>
+              <button type="submit" class="btn btn-outline">Submit via Fetch API</button>
+              <div id="fetch-status"></div>
+            </form>
           </div>
         </section>
       </article>

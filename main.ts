@@ -1,7 +1,7 @@
 import { initDB } from "./app/tasks/db-create.ts";
 import server from "./app/views/server.ts";
 
-// Create tables and seed demo data on first run (safe to re-run)
+// Create tables and seed demo data on first run
 await initDB();
 
 console.log("Admin login  →  username: admin  |  password: admin123");

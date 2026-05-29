@@ -38,7 +38,7 @@ function setupInterestForm() {
       const response = await fetch("/api/interest", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, programmeId }),
+        body: JSON.stringify({ name, email, programme_id: programmeId }),
       });
 
       const result = await response.json(); // Parse the JSON response
